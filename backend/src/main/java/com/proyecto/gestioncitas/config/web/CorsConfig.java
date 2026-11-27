@@ -10,7 +10,7 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 /**
- * CORS para que el frontend en Vercel pueda llamar al backend en Render.
+ * CORS para que el frontend (repositorio aparte) pueda llamar al backend en Render.
  *
  * Los origenes llegan de CORS_ALLOWED_ORIGINS, separados por coma. La URL debe
  * ir exacta, con https:// y sin barra final: el navegador compara el origen
