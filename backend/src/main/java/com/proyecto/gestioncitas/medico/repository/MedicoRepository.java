@@ -44,12 +44,14 @@ public interface MedicoRepository extends JpaRepository<Medico, Long> {
             SELECT m FROM Medico m
             WHERE (:especialidadId IS NULL OR m.especialidad.id = :especialidadId)
               AND (:estado         IS NULL OR m.estado          = :estado)
-              AND (:texto          IS NULL
-                   OR LOWER(m.nombres)          LIKE LOWER(CONCAT('%', :texto, '%'))
-                   OR LOWER(m.apellidoPaterno)  LIKE LOWER(CONCAT('%', :texto, '%'))
-                   OR LOWER(m.apellidoMaterno)  LIKE LOWER(CONCAT('%', :texto, '%'))
-                   OR m.cmp                     LIKE CONCAT('%', :texto, '%'))
+              AND (CAST(:texto AS String) IS NULL
+                   OR LOWER(m.nombres)          LIKE LOWER(CONCAT('%', CAST(:texto AS String), '%'))
+                   OR LOWER(m.apellidoPaterno)  LIKE LOWER(CONCAT('%', CAST(:texto AS String), '%'))
+                   OR LOWER(m.apellidoMaterno)  LIKE LOWER(CONCAT('%', CAST(:texto AS String), '%'))
+                   OR m.cmp                     LIKE CONCAT('%', CAST(:texto AS String), '%'))
             """)
+    // El CAST fija el tipo del parametro: con :texto en null, PostgreSQL lo
+    // inferia como bytea y LOWER(bytea) no existe.
     Page<Medico> buscar(@Param("especialidadId") Long especialidadId,
             @Param("estado") EstadoMedico estado,
             @Param("texto") String texto,

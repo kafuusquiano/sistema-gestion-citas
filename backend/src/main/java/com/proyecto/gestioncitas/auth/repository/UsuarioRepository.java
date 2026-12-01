@@ -34,8 +34,9 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
             SELECT u FROM Usuario u
             WHERE (:rol    IS NULL OR u.rol    = :rol)
               AND (:estado IS NULL OR u.estado = :estado)
-              AND (:texto  IS NULL OR LOWER(u.email) LIKE LOWER(CONCAT('%', :texto, '%'))
-                                   OR u.dni LIKE CONCAT('%', :texto, '%'))
+              AND (CAST(:texto AS String) IS NULL
+                   OR LOWER(u.email) LIKE LOWER(CONCAT('%', CAST(:texto AS String), '%'))
+                   OR u.dni LIKE CONCAT('%', CAST(:texto AS String), '%'))
             """)
     Page<Usuario> buscar(@Param("rol") Rol rol,
             @Param("estado") EstadoUsuario estado,

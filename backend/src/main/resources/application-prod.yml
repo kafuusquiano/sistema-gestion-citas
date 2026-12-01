@@ -56,6 +56,9 @@ management:
       enabled: ${MAIL_ENABLED:false}
 
 app:
+  correo:
+    # Gmail reescribe o rechaza un From distinto de la cuenta autenticada.
+    remitente: ${MAIL_FROM:${MAIL_USERNAME:no-responder@acapulco.gob.pe}}
   cache:
     # false usa Caffeine en memoria; true usa Redis. CacheConfig lee esta
     # propiedad en lugar de decidir por perfil, para que produccion pueda
