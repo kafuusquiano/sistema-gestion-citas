@@ -62,6 +62,12 @@ app:
   correo:
     # Gmail reescribe o rechaza un From distinto de la cuenta autenticada.
     remitente: ${MAIL_FROM:${MAIL_USERNAME:no-responder@acapulco.gob.pe}}
+    nombre-remitente: ${MAIL_FROM_NAME:Centro de Salud Acapulco}
+    # smtp (por defecto) usa JavaMailSender; brevo usa su API HTTP, necesaria
+    # en Render, que no deja salir conexiones SMTP en el plan gratuito.
+    proveedor: ${MAIL_PROVIDER:smtp}
+    brevo:
+      api-key: ${BREVO_API_KEY:}
   cache:
     # false usa Caffeine en memoria; true usa Redis. CacheConfig lee esta
     # propiedad en lugar de decidir por perfil, para que produccion pueda
