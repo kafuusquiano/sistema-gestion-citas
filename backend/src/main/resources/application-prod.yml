@@ -53,7 +53,10 @@ management:
     redis:
       enabled: ${REDIS_ENABLED:false}
     mail:
-      enabled: ${MAIL_ENABLED:false}
+      # Independiente de MAIL_ENABLED: un fallo de Gmail no debe dejar la
+      # aplicacion en DOWN. Los envios fallidos quedan en los logs de
+      # NotificacionServiceImpl y en la tabla notificaciones.
+      enabled: ${MAIL_HEALTH_ENABLED:false}
 
 app:
   correo:
